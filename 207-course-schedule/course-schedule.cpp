@@ -1,33 +1,30 @@
 class Solution {
-private:
-   bool dfs(vector<int>& vis, vector<int>& pathvis, vector<vector<int>>& adj, int i) {
-     vis[i] = 1;
-     pathvis[i] = 1;
-     for(auto it : adj[i]){
-       if(!vis[it]){
-           if(dfs(vis, pathvis, adj, it) == true) return true;
-       }
-       else if(pathvis[it]) return true;
-     }
-     pathvis[i] = 0;
-     return false;
-   }
 public:
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        vector<vector<int>> adj(numCourses);
-        for (auto& p : prerequisites) {
-            int course = p[0];
-            int prereq = p[1];
-            adj[prereq].push_back(course);
+        int v = numCourses;
+     vector<int> adj[v];
+        vector<int> ind(v, 0);
+
+        for(auto it : prerequisites) {
+            adj[it[1]].push_back(it[0]);
+            ind[it[0]]++;
         }
-        vector<int> vis(numCourses, 0);
-        vector<int> pathvis(numCourses, 0);
-        
-        for(int i = 0; i < numCourses; i++){
-            if(!vis[i]){
-                if(dfs(vis, pathvis, adj, i)) return false;
-            }
-        }
-        return true;
+
+queue<int>q;
+    for(int i = 0 ; i < v ; i++){
+        if(ind[i] == 0) q.push(i);
     }
+    vector<int> topo;
+    while(!q.empty()){
+        int node = q.front();
+        q.pop();
+        topo.push_back(node);
+        for(auto it : adj[node]){
+            ind[it]--;
+            if(ind[it] == 0 ) q.push(it);
+        }
+    }
+    if(topo.size()== v) return true;
+    return false;
+    } 
 };
