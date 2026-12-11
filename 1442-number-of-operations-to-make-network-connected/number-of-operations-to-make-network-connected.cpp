@@ -32,18 +32,18 @@ public:
     int makeConnected(int n, vector<vector<int>>& adj) {
         int k = adj.size();
         int l = adj[0].size();
-      
+      if(k < n-1) return -1;
         disjoint ds(n);
        for(auto it: adj){
         ds.unionbyrank(it[0] , it[1]);
        }
         int cnt = 0;
-        int s = 0;
+        
         for(int i = 0 ; i < n ; i++){
-            if(ds.parent[i] == i) cnt++;
+            if(ds.findparent(i) == i) cnt++;
             
         }
-    return (k>=n-1?cnt-1:-1);
+    return cnt-1;
     
     }
 };
