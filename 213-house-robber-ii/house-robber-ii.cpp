@@ -1,24 +1,24 @@
 class Solution {
 private:
-    int cnt(vector<int>& nums,int l, int ind , vector<int>& dp) {
-        if (ind == l)
-            return nums[ind];
-        if (ind < l)
-            return 0;
-        if(dp[ind] !=-1) return dp[ind];
-        int prev1 = 0 + cnt(nums, l , ind - 1 ,dp);
-        int prev2 = nums[ind] + cnt(nums,l ,  ind - 2 , dp);
-        return dp[ind]=max(prev1, prev2);
+    int f(int start , int end , vector<int>& nums){
+        int prev = nums[start];
+        int prev2 = 0;
+        for (int i = start+1; i < end; i++) {
+            int take = nums[i]+prev2;
+          
+            int nttake = prev;
+            int cur = max(take, nttake);
+            prev2 = prev;
+            prev = cur;
+        }
+        return prev;
     }
-
 public:
     int rob(vector<int>& nums) {
         int ind = nums.size();
-        if (ind == 1) return nums[0];
-        vector<int> dp(ind , -1);
-          vector<int> dp2(ind, -1);
-        int x = cnt(nums,1,ind - 1 , dp);
-        int y = cnt(nums, 0,ind - 2 , dp2);
+         if (ind == 1) return nums[0];
+     int x =    f(0 , ind -1 , nums);
+       int y =  f(1 , ind , nums);
         return max(x , y);
     }
 };
