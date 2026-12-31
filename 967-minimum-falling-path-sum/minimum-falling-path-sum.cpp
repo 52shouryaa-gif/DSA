@@ -1,28 +1,35 @@
 class Solution {
-private:
-    int f(int n, int m, vector<vector<int>>& matrix , vector<vector<int>>& dp) {
-        if (m < 0 || m >= matrix[0].size())
-            return INT_MAX;
-        if (n == 0)
-            return matrix[0][m];
-        if(dp[n][m] != INT_MAX) return dp[n][m];
-        int up = f(n - 1, m, matrix , dp);
-        int left = f(n-1, m + 1, matrix , dp);
-        int diag = f(n - 1, m - 1, matrix , dp);
-        int mini = min({up, left, diag});
-        return dp[n][m] = matrix[n][m] + mini;
-    }
-
 public:
     int minFallingPathSum(vector<vector<int>>& matrix) {
         int n = matrix.size();
         int m = matrix[n - 1].size();
-        int cnt = INT_MAX;
-        vector<vector<int>> dp(n , vector<int>(n , INT_MAX));
-        for (int i = m - 1; i >= 0; i--) {
-            cnt = min(cnt, f(n - 1, i, matrix , dp));
+      
+        vector<int> dp(n + 1);
+        for(int i = 0; i < m; i++){
+    dp[i] = matrix[n-1][i];
+}
+        dp[n] = INT_MAX;
+       
+        for (int i = n - 2; i >= 0; i--) {
+            vector<int> temp(n, INT_MAX);
+           
+            int cnt = INT_MAX;
+            for (int j = m - 1; j >= 0; j--) {
+               
+               int diag = INT_MAX;
+               int left = INT_MAX;
+                int up = dp[j];
+               if(j>0)  left =dp[j - 1];
+               
+               if(j<m-1)  diag = dp[j + 1];
+                temp[j]= matrix[i][j] + min({up, left, diag});
+                cnt = min(cnt , temp[j]);
+                
+            }
+            dp = temp;
+           
         }
 
-        return cnt;
+         return *min_element(dp.begin(), dp.begin() + m);;
     }
 };
