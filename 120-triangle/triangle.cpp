@@ -10,7 +10,7 @@ public:
             dp[i] = triangle[n - 1][i];
         }
         for (int i = n - 2; i >= 0; i--) {
-            vector<int> temp(m, INT_MAX);
+            vector<int> temp(triangle[i].size(), INT_MAX);
             for (int j = triangle[i].size() - 1; j >= 0; j--) {
 
                 int upleft = dp[j + 1];
